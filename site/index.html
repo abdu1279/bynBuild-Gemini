@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>محاسبتي — حاسب نفسك قبل أن تُحاسب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- شاشة الدخول المستقلة -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-brand">
+      <svg class="star-logo" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+        <rect x="18" y="18" width="36" height="36" stroke="#C6A15B" stroke-width="1.6"/>
+        <rect x="18" y="18" width="36" height="36" transform="rotate(45 36 36)" stroke="#C6A15B" stroke-width="1.6"/>
+        <circle cx="36" cy="36" r="6" stroke="#E2C58B" stroke-width="1.6"/>
+      </svg>
+      <h1>محاسبتي</h1>
+      <p>حاسب نفسك قبل أن تُحاسب</p>
+    </div>
+    <div class="auth-card" id="auth-card"></div>
+  </section>
+
+  <!-- هيكل التطبيق (لا يظهر قبل الدخول) -->
+  <div id="app-shell" class="hidden">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-brand">
+          <svg viewBox="0 0 72 72" fill="none" aria-hidden="true">
+            <rect x="18" y="18" width="36" height="36" stroke="#C6A15B" stroke-width="1.8"/>
+            <rect x="18" y="18" width="36" height="36" transform="rotate(45 36 36)" stroke="#C6A15B" stroke-width="1.8"/>
+            <circle cx="36" cy="36" r="6" stroke="#E2C58B" stroke-width="1.8"/>
+          </svg>
+          <div>
+            <div class="brand-title">محاسبتي</div>
+            <div class="brand-sub">حاسب نفسك قبل أن تُحاسب</div>
+          </div>
+        </div>
+        <div class="header-user">
+          <span id="header-user-info"></span>
+          <button id="btn-logout" class="header-logout" type="button">خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="reminder-bar" class="reminder-bar hidden">
+      <div class="bar-inner">
+        <span>حان وقت محاسبة النفس قبل النوم</span>
+        <div class="bar-actions">
+          <button id="btn-rem-start" class="bar-btn" type="button">ابدأ</button>
+          <button id="btn-rem-later" class="bar-btn ghost" type="button">لاحقًا</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="impersonate-bar" class="impersonate-bar hidden">
+      <div class="bar-inner">
+        <span id="impersonate-label"></span>
+        <button id="btn-impersonate-back" class="bar-btn" type="button">رجوع</button>
+      </div>
+    </div>
+
+    <main id="main-content" class="main-content"></main>
+
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <div id="bottom-nav-inner" class="bottom-nav-inner"></div>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- مكتبات Supabase و PDF عبر CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
